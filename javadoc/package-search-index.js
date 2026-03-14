@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"m":"com.example.typeGame","l":"com.example.typeGame"},{"m":"com.example.typeGame","l":"com.example.typeGame.controller"},{"m":"com.example.typeGame","l":"com.example.typeGame.model"},{"m":"com.example.typeGame","l":"com.example.typeGame.view"}];updateSearchResults();

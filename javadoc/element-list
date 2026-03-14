@@ -1,0 +1,5 @@
+module:com.example.typeGame
+com.example.typeGame
+com.example.typeGame.controller
+com.example.typeGame.model
+com.example.typeGame.view

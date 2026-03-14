@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="600.0" prefWidth="580.0"
+            style="-fx-background-color: #0d0d1a;"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.typeGame.controller.GameController">
+
+    <!-- ═══════════════════════  TOP BAR  ═══════════════════════ -->
+    <top>
+        <VBox>
+            <!-- Línea decorativa superior -->
+            <Region prefHeight="3.0" prefWidth="580.0"
+                    style="-fx-background-color: linear-gradient(to right, #00ffe7, #7b2fff, #ff2f8e);" />
+
+            <HBox alignment="CENTER" prefHeight="80.0" prefWidth="580.0" spacing="40"
+                  style="-fx-background-color: #12122a; -fx-padding: 0 30 0 30;
+                         -fx-border-color: #1e1e3f; -fx-border-width: 0 0 1 0;">
+
+                <!-- Chip de temporizador -->
+                <HBox alignment="CENTER" spacing="8"
+                      style="-fx-background-color: #1a1a35;
+                             -fx-background-radius: 20;
+                             -fx-border-color: #00ffe7;
+                             -fx-border-radius: 20;
+                             -fx-border-width: 1;
+                             -fx-padding: 8 20 8 20;">
+                    <Label style="-fx-text-fill: #00ffe7; -fx-font-size: 16;" text="⏱" />
+                    <Label fx:id="timerLabel"
+                           style="-fx-text-fill: #00ffe7; -fx-font-weight: bold;"
+                           text="20s">
+                        <font><Font name="Courier New Bold" size="18.0" /></font>
+                    </Label>
+                </HBox>
+
+                <!-- Chip de puntaje -->
+                <HBox alignment="CENTER" spacing="8"
+                      style="-fx-background-color: #1a1a35;
+                             -fx-background-radius: 20;
+                             -fx-border-color: #7b2fff;
+                             -fx-border-radius: 20;
+                             -fx-border-width: 1;
+                             -fx-padding: 8 20 8 20;">
+                    <Label style="-fx-text-fill: #7b2fff; -fx-font-size: 16;" text="★" />
+                    <Label fx:id="scoreLabel"
+                           style="-fx-text-fill: #c084fc; -fx-font-weight: bold;"
+                           text="0">
+                        <font><Font name="Courier New Bold" size="18.0" /></font>
+                    </Label>
+                </HBox>
+
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ═══════════════════════  CENTER  ═══════════════════════ -->
+    <center>
+        <!--
+            fx:id="centerVBox" → el controlador lo usa para inyectar
+            dinámicamente la etiqueta de retroalimentación (feedbackLabel).
+        -->
+        <VBox fx:id="centerVBox" alignment="CENTER"
+              prefHeight="480.0" prefWidth="580.0" spacing="0"
+              style="-fx-background-color: #0d0d1a; -fx-padding: 40 60 40 60;">
+
+            <!-- Título / Marca -->
+            <Label style="-fx-text-fill: #ffffff;
+                          -fx-effect: dropshadow(gaussian, #7b2fff, 18, 0.6, 0, 0);"
+                   text="Escritura Rapida">
+                <font><Font name="Impact" size="42.0" /></font>
+                <VBox.margin><Insets bottom="4" /></VBox.margin>
+            </Label>
+
+            <!-- Línea de acento debajo del título -->
+            <Region prefHeight="2.0" prefWidth="200.0"
+                    style="-fx-background-color: linear-gradient(to right, transparent, #00ffe7, transparent);">
+                <VBox.margin><Insets bottom="36" /></VBox.margin>
+            </Region>
+
+            <!-- Tarjeta de la palabra -->
+            <StackPane prefHeight="110.0" prefWidth="460.0"
+                       style="-fx-background-color: #12122a;
+                              -fx-background-radius: 16;
+                              -fx-border-color: #2a2a55;
+                              -fx-border-radius: 16;
+                              -fx-border-width: 1;
+                              -fx-effect: dropshadow(gaussian, #7b2fff, 24, 0.25, 0, 4);">
+                <VBox.margin><Insets bottom="32" /></VBox.margin>
+                <Label fx:id="wordLabel" alignment="CENTER"
+                       style="-fx-text-fill: #ffffff;
+                              -fx-effect: dropshadow(gaussian, #00ffe7, 10, 0.4, 0, 0);"
+                       text="¡Bienvenido!" wrapText="true">
+                    <font><Font name="Courier New Bold" size="28.0" /></font>
+                </Label>
+            </StackPane>
+
+            <!-- Campo de texto -->
+            <TextField fx:id="inputField"
+                       prefHeight="52.0" prefWidth="460.0"
+                       promptText="Presiona INICIAR para jugar…"
+                       style="-fx-background-color: #1a1a35;
+                              -fx-background-radius: 12;
+                              -fx-border-color: #3a3a70;
+                              -fx-border-radius: 12;
+                              -fx-border-width: 1.5;
+                              -fx-text-fill: #ffffff;
+                              -fx-prompt-text-fill: #555577;
+                              -fx-padding: 0 16 0 16;
+                              -fx-focus-color: #00ffe7;
+                              -fx-faint-focus-color: transparent;">
+                <font><Font name="Courier New" size="18.0" /></font>
+                <VBox.margin><Insets bottom="28" /></VBox.margin>
+            </TextField>
+
+            <!-- Botón principal: INICIAR / VALIDAR / REINICIAR -->
+            <Button fx:id="validateButton"
+                    onAction="#handleValidateAction"
+                    prefHeight="48.0" prefWidth="180.0"
+                    style="-fx-background-color: linear-gradient(to bottom right, #00ffe7, #00bcd4);
+                           -fx-background-radius: 12;
+                           -fx-text-fill: #0d0d1a;
+                           -fx-font-weight: bold;
+                           -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, #00ffe7, 12, 0.4, 0, 2);"
+                    text="INICIAR">
+                <font><Font name="Impact" size="16.0" /></font>
+            </Button>
+
+            <!-- feedbackLabel se inyecta aquí dinámicamente desde GameViewHelper -->
+
+        </VBox>
+    </center>
+
+    <!-- ═══════════════════════  BOTTOM  ═══════════════════════ -->
+    <bottom>
+        <HBox prefHeight="4.0" prefWidth="580.0" BorderPane.alignment="CENTER">
+            <Region prefHeight="3.0" prefWidth="580.0"
+                    style="-fx-background-color: linear-gradient(to right, #00ffe7, #7b2fff, #ff2f8e);" />
+        </HBox>
+    </bottom>
+
+</BorderPane>
